@@ -1,0 +1,154 @@
+{
+  "product": "plumb",
+  "commit": "894e74fcfa35f299223be578e8b043274c52c231",
+  "branch": "dev",
+  "date": "2026-12-30",
+  "mode": "all",
+  "platform": "macOS arm64",
+  "local_result": "passed",
+  "release_decision": "hold",
+  "public_probes": [
+    {
+      "url": "https://plumb.rejisterjack.com/",
+      "utc": "2026-12-30T13:21:59+00:00",
+      "http": 402,
+      "curl_exit": 0,
+      "provider": [
+        "x-vercel-error: DEPLOYMENT_DISABLED"
+      ]
+    }
+  ],
+  "remaining": [
+    "The homepage returned HTTP 402 with DEPLOYMENT_DISABLED. Verify the project restriction with the hosting provider before promotion.",
+    "Verify the public HTTPS guide and a token-protected relay. Use a disposable signed provider event and confirm callback bytes and replay after reconnecting at the same path.",
+    "Establish the coverage targets for the full product and its critical modules. Complete sustained load, supported-platform and recovery exercises on the release build.",
+    "Confirm CI and deployment provenance at the approved release revision."
+  ],
+  "steps": [
+    {
+      "name": "workflows",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "modules",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "tidy",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "vet",
+      "seconds": 2,
+      "exit_code": 0
+    },
+    {
+      "name": "unit",
+      "seconds": 7,
+      "exit_code": 0
+    },
+    {
+      "name": "static",
+      "seconds": 2,
+      "exit_code": 0
+    },
+    {
+      "name": "race",
+      "seconds": 13,
+      "exit_code": 0
+    },
+    {
+      "name": "check-skips",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "coverage",
+      "seconds": 2,
+      "exit_code": 0
+    },
+    {
+      "name": "binary",
+      "seconds": 1,
+      "exit_code": 0
+    },
+    {
+      "name": "relay-image",
+      "seconds": 25,
+      "exit_code": 0
+    },
+    {
+      "name": "relay-smoke",
+      "seconds": 2,
+      "exit_code": 0
+    },
+    {
+      "name": "advisory",
+      "seconds": 6,
+      "exit_code": 0
+    },
+    {
+      "name": "config",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "archives",
+      "seconds": 16,
+      "exit_code": 0
+    },
+    {
+      "name": "benchmark",
+      "seconds": 4,
+      "exit_code": 0
+    }
+  ],
+  "step_seconds": 80,
+  "observations": "57 Go top-level tests passed under the race detector, with zero test skips. The container scenario exercises live forwarding, replay through a connected socket and replay after disconnection. Chromium verified the local guide at nine widths from 320 to 1920 px.",
+  "test_counts": {
+    "go_top_level_pass_by_package": {
+      "github.com/rejisterjack/plumb/internal/buffer": 6,
+      "github.com/rejisterjack/plumb/internal/cli": 8,
+      "github.com/rejisterjack/plumb/internal/httpheader": 2,
+      "github.com/rejisterjack/plumb/internal/protocol": 5,
+      "github.com/rejisterjack/plumb/internal/relay": 29,
+      "github.com/rejisterjack/plumb/internal/tunnel": 7
+    },
+    "go_pass_including_subtests": 57,
+    "go_skip": 0
+  },
+  "coverage_percent": {
+    "statements": 77.8,
+    "scope": "Go race profile across all selected packages using `-coverpkg=./...`. Separate subprocesses and browser runs do not contribute."
+  },
+  "performance_note": "",
+  "benchmark_samples_ns": {
+    "BenchmarkReplayFive": [
+      17874.0,
+      18897.0,
+      14835.0
+    ]
+  },
+  "artifact_sha256": {
+    "plumb_0.1.2-SNAPSHOT-894e74f_darwin_amd64.tar.gz": "7801d4144cd870bb3ab938a5378898ee05002e28a113d3f2a28a8a7a9e27f1aa",
+    "plumb_0.1.2-SNAPSHOT-894e74f_darwin_arm64.tar.gz": "af3126185afa4f29469a5f08df5e9fd550088d7152d3ae0d1f9de83960d717ff",
+    "plumb_0.1.2-SNAPSHOT-894e74f_linux_amd64.tar.gz": "0177938e44fe38238545a54344fe12eee193cfb0d1d2e3652ad1ab85e0df9b5e",
+    "plumb_0.1.2-SNAPSHOT-894e74f_linux_arm64.tar.gz": "587086b33257b277d73ae9111da3aa67748dcbb5d10789714d9cf9a7b56d1b79",
+    "plumb_0.1.2-SNAPSHOT-894e74f_windows_amd64.zip": "d2be40333193e44d20e6382d1420880fa739d34d5b376ed5e0c723549fc37ce2",
+    "plumb_0.1.2-SNAPSHOT-894e74f_windows_arm64.zip": "22fbe22c98e28e485e4c92312fdef6c8621d02e4ffdd65fe0b6faa4a383984a4",
+    "plumb": "2275c57a9955a2223658ef10c032e2cf25284ec25da1e1c1687c75b9da687cd6"
+  },
+  "features": {
+    "total": 8,
+    "by_review": {
+      "local_evidence": 7,
+      "external_required": 1
+    }
+  },
+  "task_count": 8,
+  "runner_result_sha256": "118ed1954abcf0fe1695b4b538419a9bec14ff877ad31a8093bbdbd631b8bca2",
+  "other_changes_since_run": []
+}

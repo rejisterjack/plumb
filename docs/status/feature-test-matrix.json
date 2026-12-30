@@ -1,0 +1,155 @@
+[
+  {
+    "id": "plumb-001",
+    "feature": "Authenticate tunnels and isolate callback paths",
+    "phase": "Core",
+    "source": "docs/status/project-status.json#/0",
+    "source_doc": "README.md § Security",
+    "tasks": [
+      "plumb-01"
+    ],
+    "implementation": [
+      "internal/relay/auth.go",
+      "internal/relay/server.go"
+    ],
+    "verification": [
+      "internal/relay/auth_test.go",
+      "internal/relay/path_test.go"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "plumb-002",
+    "feature": "Bound history and snapshot requests in order",
+    "phase": "Core",
+    "source": "docs/status/project-status.json#/1",
+    "source_doc": "README.md § Replay",
+    "tasks": [
+      "plumb-02"
+    ],
+    "implementation": [
+      "internal/buffer/ring.go"
+    ],
+    "verification": [
+      "internal/buffer/replay_test.go",
+      "internal/buffer/ring_test.go"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "plumb-003",
+    "feature": "Forward callbacks with path and headers intact",
+    "phase": "Workflow",
+    "source": "docs/status/project-status.json#/2",
+    "source_doc": "README.md § Connect",
+    "tasks": [
+      "plumb-03"
+    ],
+    "implementation": [
+      "internal/tunnel/forward.go",
+      "internal/httpheader/headers.go"
+    ],
+    "verification": [
+      "internal/tunnel/forward_test.go",
+      "internal/relay/server_test.go",
+      "scripts/smoke.py"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "plumb-004",
+    "feature": "Stream large histories through both replay modes",
+    "phase": "Workflow",
+    "source": "docs/status/project-status.json#/3",
+    "source_doc": "README.md § Replay",
+    "tasks": [
+      "plumb-04"
+    ],
+    "implementation": [
+      "internal/protocol/protocol.go",
+      "internal/relay/ws.go",
+      "internal/tunnel/client.go",
+      "internal/tunnel/replay.go"
+    ],
+    "verification": [
+      "internal/protocol/protocol_test.go",
+      "internal/relay/server_test.go"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "plumb-005",
+    "feature": "Protect the control path and display payloads",
+    "phase": "Workflow",
+    "source": "docs/status/project-status.json#/4",
+    "source_doc": "README.md § Replay",
+    "tasks": [
+      "plumb-05"
+    ],
+    "implementation": [
+      "internal/tunnel/control.go",
+      "internal/tunnel/log.go"
+    ],
+    "verification": [
+      "internal/relay/server_test.go",
+      "scripts/smoke.py"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "plumb-006",
+    "feature": "Verify CLI installation and the relay container",
+    "phase": "Release",
+    "source": "docs/status/project-status.json#/5",
+    "source_doc": "README.md § Deploy the relay",
+    "tasks": [
+      "plumb-06"
+    ],
+    "implementation": [
+      "Dockerfile",
+      ".github/workflows/ci.yml",
+      "TESTING.md",
+      ".goreleaser.yaml"
+    ],
+    "verification": [
+      "internal/cli/cli_test.go",
+      "scripts/verify-release.sh"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "plumb-007",
+    "feature": "Check the connection guide on narrow screens",
+    "phase": "Release",
+    "source": "docs/status/project-status.json#/6",
+    "source_doc": "README.md § Quickstart",
+    "tasks": [
+      "plumb-07"
+    ],
+    "implementation": [
+      "web/index.html",
+      "web/styles.css"
+    ],
+    "verification": [
+      "web/index.html"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "plumb-008",
+    "feature": "Restore the public site",
+    "phase": "Release",
+    "source": "docs/status/project-status.json#/7",
+    "source_doc": "README.md",
+    "tasks": [
+      "plumb-08"
+    ],
+    "implementation": [
+      "README.md"
+    ],
+    "verification": [
+      "scripts/smoke.py"
+    ],
+    "status": "external_required"
+  }
+]
