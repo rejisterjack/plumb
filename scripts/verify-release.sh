@@ -78,7 +78,7 @@ if skipped:
     sys.exit("Skipped: " + ", ".join(skipped))' "$report/race.log"
   run coverage go tool cover -func="$report/coverage.out"
   run binary go build -o "$report/plumb" .
-  image="plumb:verify-$"
+  image="plumb:verify-$$"
   run relay-image docker build -t "$image" .
   run relay-smoke python3 scripts/smoke.py "$report/plumb" "$image"
 fi
