@@ -1,0 +1,64 @@
+name: "Bug report"
+description: "Report a reproducible problem with Plumb."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search [existing issues](https://github.com/rejisterjack/plumb/issues) first. This form is public.
+        Omit relay tokens, actual webhook URLs, signatures, request bodies and identifying headers. [Report a vulnerability privately](https://github.com/rejisterjack/plumb/security/advisories/new).
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Affected area"
+      description: "Which part of Plumb is involved?"
+      options:
+        - "Relay"
+        - "Tunnel client"
+        - "Webhook forwarding"
+        - "Replay"
+        - "Terminal output"
+        - "Other or unsure"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Version or commit"
+      description: "Include the installed version or the short commit SHA from git rev-parse --short HEAD."
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Environment and configuration"
+      description: "List client and relay versions, callback path shape, payload size and HTTP status. Say whether the tunnel was connected, reconnecting or offline."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      description: "Start from a clean setup. Include the smallest synthetic input and the exact commands or actions."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behavior"
+      description: "What result did you expect, and why?"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Observed behavior"
+      description: "What happened instead? Include the error text after removing private information."
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impact and workarounds"
+      description: "How often does this happen? If this is a regression, what was the last working version?"

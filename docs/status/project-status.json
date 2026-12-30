@@ -90,7 +90,7 @@
     "phase": "Release",
     "status": "🛑 Broken",
     "evidence": [
-      "README.md:5",
+      "README.md:7",
       "curl -sS -D - -o /dev/null https://plumb.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED"
     ],
     "missing": "The public URL returned DEPLOYMENT_DISABLED. Restore hosting and deploy the reviewed revision, then repeat the public check.",

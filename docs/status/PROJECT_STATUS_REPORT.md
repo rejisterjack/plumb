@@ -58,7 +58,7 @@
 | Protect the control path and display payloads | Workflow | ✅ Done | `internal/tunnel/control.go:20`, `internal/tunnel/log.go:17`, `internal/tunnel/log_test.go:11` | Local criteria passed |
 | Verify CLI installation and the relay container | Release | ✅ Done | `scripts/smoke.py:27`, `Dockerfile:1`, `.github/workflows/ci.yml:1`, `TESTING.md:21`, `.goreleaser.yaml:20` | Local criteria passed |
 | Check the connection guide on narrow screens | Release | ✅ Done | `web/index.html:99`, `web/styles.css:3` | Local criteria passed |
-| Restore the public site | Release | 🛑 Broken | `README.md:5`, `curl -sS -D - -o /dev/null https://plumb.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED` | The public URL returned DEPLOYMENT_DISABLED. Restore hosting and deploy the reviewed revision, then repeat the public check. |
+| Restore the public site | Release | 🛑 Broken | `README.md:7`, `curl -sS -D - -o /dev/null https://plumb.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED` | The public URL returned DEPLOYMENT_DISABLED. Restore hosting and deploy the reviewed revision, then repeat the public check. |
 
 ## 6. Completion summary
 

@@ -2,7 +2,9 @@
 
 One deploy. A stable public URL. Webhooks from Stripe, GitHub, and Twilio forwarded to localhost, including after the CLI reconnects.
 
-Home: [plumb.rejisterjack.com](https://plumb.rejisterjack.com)
+[Get started](#quickstart) · [Contribute](CONTRIBUTING.md) · [Get help](SUPPORT.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+
+The [reference site](https://plumb.rejisterjack.com) is a guide. Set up your own relay before configuring a webhook sender.
 
 Plumb is a self-hosted relay for local development. You run your own instance. It is not a shared service, and it is not a production webhook endpoint.
 
@@ -181,3 +183,13 @@ go build -o plumb .
 Workflows run only on a push to `main`. A pull request, any other branch, a tag push, a schedule, and a manual run do not start CI or CD. The only deploy target is production. Connect Render, Railway, or Vercel to `main` and leave preview and pull-request deploys off.
 
 A production publish runs on that same push when the commit subject starts with `release: v` and a version (`release: v1.2.3`). Any other push to `main` runs checks only. Pushing a tag does not start a workflow.
+
+Publication requires the [CI checks](.github/workflows/ci.yml) to pass on the same main branch commit.
+
+## Community
+
+[Report a bug](https://github.com/rejisterjack/plumb/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/rejisterjack/plumb/issues/new?template=feature_request.yml) · [Improve the docs](https://github.com/rejisterjack/plumb/issues/new?template=documentation.yml)
+
+Read the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md). For sensitive findings, [report privately](https://github.com/rejisterjack/plumb/security/advisories/new).
+
+[Release verification](docs/status/RELEASE_VERIFICATION.md) · [Project status](docs/status/PROJECT_STATUS_REPORT.md) · [MIT](LICENSE)

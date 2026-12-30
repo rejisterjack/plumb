@@ -1,0 +1,50 @@
+name: "Feature request"
+description: "Propose an improvement to a Plumb workflow."
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search [existing issues](https://github.com/rejisterjack/plumb/issues) first. This form is public.
+        Omit relay tokens, actual webhook URLs, signatures, request bodies and identifying headers. [Report a vulnerability privately](https://github.com/rejisterjack/plumb/security/advisories/new).
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Affected area"
+      description: "Which part of Plumb is involved?"
+      options:
+        - "Relay"
+        - "Tunnel client"
+        - "Webhook forwarding"
+        - "Replay"
+        - "Terminal output"
+        - "Other or unsure"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem to solve"
+      description: "Who has this problem, and where does the current workflow break down?"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposed behavior"
+      description: "Describe the smallest useful change. A sample command, input and result or short user story helps."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "How to verify it"
+      description: "Describe a sample webhook and the response or replay you expect."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives and compatibility"
+      description: "What workaround have you tried? Could this affect existing installations or stored data?"
