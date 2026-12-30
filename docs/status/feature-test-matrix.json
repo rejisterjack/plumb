@@ -131,6 +131,7 @@
       "web/styles.css"
     ],
     "verification": [
+      "scripts/check-guide.cjs",
       "web/index.html"
     ],
     "status": "local_evidence"

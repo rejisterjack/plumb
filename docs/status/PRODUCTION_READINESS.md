@@ -59,6 +59,19 @@ Full coverage targets, the 60-minute workload and the complete platform matrix r
 | `plumb_0.1.2-SNAPSHOT-894e74f_windows_arm64.zip` | `22fbe22c98e28e485e4c92312fdef6c8621d02e4ffdd65fe0b6faa4a383984a4` |
 | `plumb` | `2275c57a9955a2223658ef10c032e2cf25284ec25da1e1c1687c75b9da687cd6` |
 
+## Guide browser checks
+
+A separate browser run checked the local guide at nine widths from 320 to 1920 px. Chromium and WebKit passed the [guide test](../../scripts/check-guide.cjs). An offline Linux Firefox ESR container separately verified one main heading, local anchors and horizontal overflow at the same widths.
+
+Reproduce on a host that supports all three Playwright engines. Use Node 24 and a temporary dependency directory. To test one installed engine, append its name to the last command.
+
+```bash
+tools=$(mktemp -d)
+npm install --prefix "$tools" --no-save playwright@1.66.1
+"$tools/node_modules/.bin/playwright" install chromium firefox webkit
+NODE_PATH="$tools/node_modules" node scripts/check-guide.cjs
+```
+
 ## External checks
 
 | UTC | Read-only GET | HTTP | Provider response |
