@@ -43,6 +43,7 @@
 - `python3 scripts/smoke.py <binary> <image>` passed with a fresh token, isolated HOME and loopback ports. Received the original signature fixture, body and repeated query parameters, returned 202 live, then confirmed control replay, offline 200 buffering and one-shot replay.
 - Chrome found all nine link targets and loaded the stylesheet and favicon without overflow. External link destinations were inspected only.
 - Cross-compiled the CLI for Darwin, Linux and Windows on amd64 and arm64 with CGO_ENABLED=0. Only the host binary was exercised natively. Browser checks used Chrome at 1440×900, 360×720 and 320×720.
+- GoReleaser 2.20.7 passed `goreleaser check` and `goreleaser release --snapshot --skip=publish` in a temporary clone. All six archives passed `shasum -a 256 -c checksums.txt`. The first binary displayed the previous tag. Changing the version template to include the snapshot suffix produced `plumb v0.1.2-SNAPSHOT-1d205b6` on macOS arm64.
 - Anonymous HEAD https://github.com/rejisterjack/plumb returned HTTP 200. This verifies repository visibility only.
 - `curl -sS -D - -o /dev/null https://plumb.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED`
 
@@ -55,7 +56,7 @@
 | Forward callbacks with path and headers intact | Workflow | ✅ Done | `internal/tunnel/forward.go:37`, `internal/httpheader/headers.go:11`, `internal/tunnel/forward_test.go:9` | Local criteria passed |
 | Stream large histories through both replay modes | Workflow | ✅ Done | `internal/protocol/protocol.go:18`, `internal/relay/ws.go:16`, `internal/tunnel/client.go:28`, `internal/tunnel/replay.go:15`, `internal/relay/server_test.go:972` | Local criteria passed |
 | Protect the control path and display payloads | Workflow | ✅ Done | `internal/tunnel/control.go:20`, `internal/tunnel/log.go:17`, `internal/tunnel/log_test.go:11` | Local criteria passed |
-| Verify CLI installation and the relay container | Release | ✅ Done | `scripts/smoke.py:27`, `Dockerfile:1`, `.github/workflows/ci.yml:1`, `TESTING.md:21` | Local criteria passed |
+| Verify CLI installation and the relay container | Release | ✅ Done | `scripts/smoke.py:27`, `Dockerfile:1`, `.github/workflows/ci.yml:1`, `TESTING.md:21`, `.goreleaser.yaml:20` | Local criteria passed |
 | Check the connection guide on narrow screens | Release | ✅ Done | `web/index.html:99`, `web/styles.css:3` | Local criteria passed |
 | Restore the public site | Release | 🛑 Broken | `README.md:5`, `curl -sS -D - -o /dev/null https://plumb.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED` | The public URL returned DEPLOYMENT_DISABLED. Restore hosting and deploy the reviewed revision, then repeat the public check. |
 

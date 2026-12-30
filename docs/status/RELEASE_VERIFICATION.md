@@ -11,6 +11,7 @@
 - `python3 scripts/smoke.py <binary> <image>` passed with a fresh token, isolated HOME and loopback ports. Received the original signature fixture, body and repeated query parameters, returned 202 live, then confirmed control replay, offline 200 buffering and one-shot replay.
 - Chrome found all nine link targets and loaded the stylesheet and favicon without overflow. External link destinations were inspected only.
 - Cross-compiled the CLI for Darwin, Linux and Windows on amd64 and arm64 with CGO_ENABLED=0. Only the host binary was exercised natively. Browser checks used Chrome at 1440×900, 360×720 and 320×720.
+- GoReleaser 2.20.7 passed `goreleaser check` and `goreleaser release --snapshot --skip=publish` in a temporary clone. All six archives passed `shasum -a 256 -c checksums.txt`. The first binary displayed the previous tag. Changing the version template to include the snapshot suffix produced `plumb v0.1.2-SNAPSHOT-1d205b6` on macOS arm64.
 - Anonymous HEAD https://github.com/rejisterjack/plumb returned HTTP 200. This verifies repository visibility only.
 - `curl -sS -D - -o /dev/null https://plumb.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED`
 

@@ -113,14 +113,15 @@
       "scripts/smoke.py",
       "Dockerfile",
       ".github/workflows/ci.yml",
-      "TESTING.md"
+      "TESTING.md",
+      ".goreleaser.yaml"
     ],
     "depends_on": [
       "plumb-04",
       "plumb-05"
     ],
     "acceptance_criteria": [
-      "Run the loopback smoke including socket replay and disconnected buffering. Build the six CLI targets.",
+      "Run the loopback smoke including socket replay and disconnected buffering. Build the six CLI targets. Confirm the snapshot version is distinguishable from a release.",
       "Pass `go mod verify`, `go vet ./...`, `staticcheck ./...`, `actionlint`, `go test -race -count=1 ./...`, `go build .`, `govulncheck ./...`."
     ],
     "estimate": "M",

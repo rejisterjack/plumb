@@ -59,9 +59,9 @@ CLI · fix · S · Dependencies plumb-03
 
 Packaging · test · M · Dependencies plumb-04, plumb-05
 
-`scripts/smoke.py`, `Dockerfile`, `.github/workflows/ci.yml`, `TESTING.md`
+`scripts/smoke.py`, `Dockerfile`, `.github/workflows/ci.yml`, `TESTING.md`, `.goreleaser.yaml`
 
-- [x] Run the loopback smoke including socket replay and disconnected buffering. Build the six CLI targets.
+- [x] Run the loopback smoke including socket replay and disconnected buffering. Build the six CLI targets. Confirm the snapshot version is distinguishable from a release.
 
 ### plumb-07 · Check the connection guide on narrow screens
 
@@ -86,7 +86,7 @@ Hosting · infra · M · Dependencies plumb-01, plumb-02, plumb-03, plumb-04, pl
 3. CLI · Forward callbacks with path and headers intact · `internal/tunnel/forward.go`, `internal/httpheader/headers.go`, `internal/tunnel/forward_test.go` · Depends on plumb-01 · Preserve trailing slash, escaped query, signature and callback response. Strip connection-specific headers.
 4. CLI · Stream large histories through both replay modes · `internal/protocol/protocol.go`, `internal/relay/ws.go`, `internal/tunnel/client.go`, `internal/tunnel/replay.go`, `internal/relay/server_test.go` · Depends on plumb-01, plumb-02, plumb-03 · Replay three 1.5 MB events in order without exceeding a frame limit or losing live traffic.
 5. CLI · Protect the control path and display payloads · `internal/tunnel/control.go`, `internal/tunnel/log.go`, `internal/tunnel/log_test.go` · Depends on plumb-03 · Reject an existing regular file at the socket location. Show callback headers and body in terminal output.
-6. Packaging · Verify CLI installation and the relay container · `scripts/smoke.py`, `Dockerfile`, `.github/workflows/ci.yml`, `TESTING.md` · Depends on plumb-04, plumb-05 · Run the loopback smoke including socket replay and disconnected buffering. Build the six CLI targets.
+6. Packaging · Verify CLI installation and the relay container · `scripts/smoke.py`, `Dockerfile`, `.github/workflows/ci.yml`, `TESTING.md`, `.goreleaser.yaml` · Depends on plumb-04, plumb-05 · Run the loopback smoke including socket replay and disconnected buffering. Build the six CLI targets. Confirm the snapshot version is distinguishable from a release.
 7. Website · Check the connection guide on narrow screens · `web/index.html`, `web/styles.css` · Depends on plumb-01 · Keep anchored instructions visible, explain token and path reuse, and respect reduced motion.
 8. Hosting · Restore the public site · `README.md` · Depends on plumb-01, plumb-02, plumb-03, plumb-04, plumb-05, plumb-06, plumb-07 · Verify the guide loads over HTTPS, deploy a token-protected relay, run the README provider test with a disposable event, and verify delivery and replay at the same path after reconnect.
 
