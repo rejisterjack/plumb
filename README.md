@@ -115,7 +115,7 @@ While `plumb connect` is running:
 plumb replay --last 5
 ```
 
-That re-POSTs the newest buffered webhooks to localhost only. It does not call Stripe or GitHub again.
+Replay forwards the last N requests in arrival order with their original method, trailing slash, query, headers and body. Updated clients and relays transfer large histories one event per frame and wait for the complete snapshot before delivering it locally. It does not call Stripe or GitHub again.
 
 If the CLI is not running, pull the relay's buffer directly:
 

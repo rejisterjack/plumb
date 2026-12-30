@@ -1,6 +1,10 @@
 package tunnel
 
-import "testing"
+import (
+	"os"
+	"path/filepath"
+	"testing"
+)
 
 func TestSafePath(t *testing.T) {
 	ok, err := SafePath("/webhooks/stripe?x=1")
@@ -34,5 +38,19 @@ func TestPublicAndTunnelURL(t *testing.T) {
 	}
 	if _, err := PublicURL("ftp://relay.example", "abc"); err == nil {
 		t.Fatal("expected scheme error")
+	}
+}
+
+func TestControlSocketDoesNotReplaceAFile(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "control.sock")
+	if err := os.WriteFile(p, []byte("keep"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if ln, err := listenSocket(p); err == nil {
+		ln.Close()
+		t.Fatal("file replaced")
+	}
+	if got, err := os.ReadFile(p); err != nil || string(got) != "keep" {
+		t.Fatal("file lost")
 	}
 }

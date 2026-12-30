@@ -27,6 +27,7 @@ const (
 
 // Message is one WebSocket text frame. Unused fields are omitted.
 type Message struct {
+	More        bool        `json:"more,omitempty"`
 	Type        string      `json:"type"`
 	ID          string      `json:"id,omitempty"`
 	Path        string      `json:"path,omitempty"`

@@ -53,3 +53,15 @@ Other:
 - Hop-by-hop headers stripped: `TestCloneForwardStripsHopHeaders`. Token compare: `TestTokenMatch`. Slugs: `TestValidSlug`. Backoff bounds: `TestBackoffStaysInRange`.
 
 These stay as separate tests: raw body round-trip, replay not stealing the tunnel, a single public-URL announcement, the buffer across a drop, path isolation, and socket mode `0600`.
+
+## Container and CLI smoke
+
+Use a local Docker daemon and Python 3 on a Unix host. The script binds only
+loopback ports and uses a fresh token and home directory. It exercises the
+signature header and payload with synthetic events, including both replay modes.
+
+```sh
+go build -o /tmp/plumb .
+docker build -t plumb:smoke .
+python3 scripts/smoke.py /tmp/plumb plumb:smoke
+```

@@ -43,8 +43,8 @@
         <h1>One deploy. A stable public URL for every webhook.</h1>
         <p class="hero-sub">
           Plumb forwards Stripe, GitHub, and Twilio webhooks to localhost over a WebSocket tunnel.
-          The URL stays the same across restarts and reconnects — so you stop re-pasting endpoint
-          URLs into provider dashboards.
+          The URL stays the same when the tunnel reconnects. Reuse the same <code>--path</code>
+          when restarting the CLI to keep your provider settings intact.
         </p>
         <div class="hero-cta">
           <a class="button primary" href="https://github.com/rejisterjack/plumb/releases/latest">
@@ -88,15 +88,16 @@ replayed 1</span></code></pre>
             <span class="step-num" aria-hidden="true">1</span>
             <h3>Deploy the relay once</h3>
             <p>
-              One small always-on service gets a persistent public URL. It stores recent webhook
-              bodies in memory and nothing else.
+              One small always-on service gets a persistent public URL. It keeps a limited history
+              of webhook requests in memory for replay.
             </p>
           </li>
           <li>
             <span class="step-num" aria-hidden="true">2</span>
             <h3>Connect from your machine</h3>
             <p>
-              <code>plumb connect</code> opens an authenticated WebSocket tunnel and forwards each
+              Set <code>PLUMB_TOKEN</code> locally to match the relay. Then <code>plumb connect</code>
+              opens an authenticated WebSocket tunnel and forwards each
               webhook to a local port — raw body and signature headers intact, so verification still
               passes.
             </p>
@@ -105,8 +106,8 @@ replayed 1</span></code></pre>
             <span class="step-num" aria-hidden="true">3</span>
             <h3>Point providers at it</h3>
             <p>
-              Copy the printed public URL into Stripe, GitHub, or Twilio once. Reconnects reuse the
-              same path, so the URL never changes.
+              Copy the printed public URL into Stripe, GitHub, or Twilio. Keep the path private.
+              To reuse it across CLI restarts, save it in <code>.plumb.toml</code>.
             </p>
           </li>
           <li>

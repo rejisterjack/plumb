@@ -26,6 +26,7 @@ type Ring struct {
 	mu    sync.Mutex
 	items []Entry
 	cap   int
+	start int
 }
 
 // New returns a ring that retains cap entries. A non-positive cap retains one
@@ -55,12 +56,12 @@ func (r *Ring) Add(e Entry) {
 	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	r.items = append(r.items, e)
-	if len(r.items) > r.cap {
-		next := make([]Entry, r.cap)
-		copy(next, r.items[len(r.items)-r.cap:])
-		r.items = next
+	if len(r.items) < r.cap {
+		r.items = append(r.items, e)
+		return
 	}
+	r.items[r.start] = e
+	r.start = (r.start + 1) % r.cap
 }
 
 // Last returns up to n entries, oldest first. n <= 0 returns nil.
@@ -74,6 +75,11 @@ func (r *Ring) Last(n int) []Entry {
 		n = len(r.items)
 	}
 	out := make([]Entry, n)
-	copy(out, r.items[len(r.items)-n:])
+	for i := range out {
+		e := r.items[(r.start+len(r.items)-n+i)%len(r.items)]
+		e.Body = bytes.Clone(e.Body)
+		e.Headers = e.Headers.Clone()
+		out[i] = e
+	}
 	return out
 }

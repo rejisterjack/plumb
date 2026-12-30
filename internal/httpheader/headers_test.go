@@ -28,3 +28,10 @@ func TestCloneForwardStripsHopHeaders(t *testing.T) {
 		}
 	}
 }
+
+func TestAllConnectionLinesAndTrailers(t *testing.T) {
+	h := http.Header{"Connection": {"X-One", "X-Two"}, "X-One": {"1"}, "X-Two": {"2"}, "Trailer": {"Digest"}}
+	if got := CloneForward(h); len(got) != 0 {
+		t.Fatal(got)
+	}
+}

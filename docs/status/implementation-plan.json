@@ -1,0 +1,173 @@
+[
+  {
+    "id": "plumb-01",
+    "title": "Authenticate tunnels and isolate callback paths",
+    "phase": "Core",
+    "app": "Relay",
+    "type": "feature",
+    "files": [
+      "internal/relay/auth.go",
+      "internal/relay/server.go",
+      "internal/relay/server_test.go"
+    ],
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Reject missing credentials and keep concurrent paths isolated.",
+      "Pass `go mod verify`, `go vet ./...`, `staticcheck ./...`, `actionlint`, `go test -race -count=1 ./...`, `go build .`, `govulncheck ./...`."
+    ],
+    "estimate": "M",
+    "source_feature": "Authenticate tunnels and isolate callback paths"
+  },
+  {
+    "id": "plumb-02",
+    "title": "Bound history and snapshot requests in order",
+    "phase": "Core",
+    "app": "Relay",
+    "type": "fix",
+    "files": [
+      "internal/buffer/ring.go",
+      "internal/buffer/ring_test.go"
+    ],
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Keep newest requests on wraparound and preserve the replay snapshot when the ring changes.",
+      "Pass `go mod verify`, `go vet ./...`, `staticcheck ./...`, `actionlint`, `go test -race -count=1 ./...`, `go build .`, `govulncheck ./...`."
+    ],
+    "estimate": "M",
+    "source_feature": "Bound history and snapshot requests in order"
+  },
+  {
+    "id": "plumb-03",
+    "title": "Forward callbacks with path and headers intact",
+    "phase": "Workflow",
+    "app": "CLI",
+    "type": "fix",
+    "files": [
+      "internal/tunnel/forward.go",
+      "internal/httpheader/headers.go",
+      "internal/tunnel/forward_test.go"
+    ],
+    "depends_on": [
+      "plumb-01"
+    ],
+    "acceptance_criteria": [
+      "Preserve trailing slash, escaped query, signature and callback response. Strip connection-specific headers.",
+      "Pass `go mod verify`, `go vet ./...`, `staticcheck ./...`, `actionlint`, `go test -race -count=1 ./...`, `go build .`, `govulncheck ./...`."
+    ],
+    "estimate": "M",
+    "source_feature": "Forward callbacks with path and headers intact"
+  },
+  {
+    "id": "plumb-04",
+    "title": "Stream large histories through both replay modes",
+    "phase": "Workflow",
+    "app": "CLI",
+    "type": "fix",
+    "files": [
+      "internal/protocol/protocol.go",
+      "internal/relay/ws.go",
+      "internal/tunnel/client.go",
+      "internal/tunnel/replay.go",
+      "internal/relay/server_test.go"
+    ],
+    "depends_on": [
+      "plumb-01",
+      "plumb-02",
+      "plumb-03"
+    ],
+    "acceptance_criteria": [
+      "Replay three 1.5 MB events in order without exceeding a frame limit or losing live traffic.",
+      "Pass `go mod verify`, `go vet ./...`, `staticcheck ./...`, `actionlint`, `go test -race -count=1 ./...`, `go build .`, `govulncheck ./...`."
+    ],
+    "estimate": "L",
+    "source_feature": "Stream large histories through both replay modes"
+  },
+  {
+    "id": "plumb-05",
+    "title": "Protect the control path and display payloads",
+    "phase": "Workflow",
+    "app": "CLI",
+    "type": "fix",
+    "files": [
+      "internal/tunnel/control.go",
+      "internal/tunnel/log.go",
+      "internal/tunnel/log_test.go"
+    ],
+    "depends_on": [
+      "plumb-03"
+    ],
+    "acceptance_criteria": [
+      "Reject an existing regular file at the socket location. Show callback headers and body in terminal output.",
+      "Pass `go mod verify`, `go vet ./...`, `staticcheck ./...`, `actionlint`, `go test -race -count=1 ./...`, `go build .`, `govulncheck ./...`."
+    ],
+    "estimate": "S",
+    "source_feature": "Protect the control path and display payloads"
+  },
+  {
+    "id": "plumb-06",
+    "title": "Verify CLI installation and the relay container",
+    "phase": "Release",
+    "app": "Packaging",
+    "type": "test",
+    "files": [
+      "scripts/smoke.py",
+      "Dockerfile",
+      ".github/workflows/ci.yml",
+      "TESTING.md"
+    ],
+    "depends_on": [
+      "plumb-04",
+      "plumb-05"
+    ],
+    "acceptance_criteria": [
+      "Run the loopback smoke including socket replay and disconnected buffering. Build the six CLI targets.",
+      "Pass `go mod verify`, `go vet ./...`, `staticcheck ./...`, `actionlint`, `go test -race -count=1 ./...`, `go build .`, `govulncheck ./...`."
+    ],
+    "estimate": "M",
+    "source_feature": "Verify CLI installation and the relay container"
+  },
+  {
+    "id": "plumb-07",
+    "title": "Check the connection guide on narrow screens",
+    "phase": "Release",
+    "app": "Website",
+    "type": "fix",
+    "files": [
+      "web/index.html",
+      "web/styles.css"
+    ],
+    "depends_on": [
+      "plumb-01"
+    ],
+    "acceptance_criteria": [
+      "Keep anchored instructions visible, explain token and path reuse, and respect reduced motion.",
+      "Pass `go mod verify`, `go vet ./...`, `staticcheck ./...`, `actionlint`, `go test -race -count=1 ./...`, `go build .`, `govulncheck ./...`."
+    ],
+    "estimate": "S",
+    "source_feature": "Check the connection guide on narrow screens"
+  },
+  {
+    "id": "plumb-08",
+    "title": "Restore the public site",
+    "phase": "Release",
+    "app": "Hosting",
+    "type": "infra",
+    "files": [
+      "README.md"
+    ],
+    "depends_on": [
+      "plumb-01",
+      "plumb-02",
+      "plumb-03",
+      "plumb-04",
+      "plumb-05",
+      "plumb-06",
+      "plumb-07"
+    ],
+    "acceptance_criteria": [
+      "Verify the guide loads over HTTPS, deploy a token-protected relay, run the README provider test with a disposable event, and verify delivery and replay at the same path after reconnect."
+    ],
+    "estimate": "M",
+    "source_feature": "Restore the public site"
+  }
+]

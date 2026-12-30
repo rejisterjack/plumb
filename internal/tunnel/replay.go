@@ -47,27 +47,46 @@ func PullAndDeliver(ctx context.Context, cfg PullConfig) (int, error) {
 	defer conn.CloseNow()
 	conn.SetReadLimit(cfg.MaxBody*2 + 1<<20)
 
-	ioCtx, ioCancel := context.WithCancel(ctx)
+	id, err := randomSlug()
+	if err != nil {
+		return 0, err
+	}
+	ioCtx, ioCancel := context.WithTimeout(ctx, 30*time.Second)
 	defer ioCancel()
 	if err := writeMsg(ioCtx, conn, protocol.Message{
-		Type:  protocol.TypeRegister,
-		Mode:  protocol.ModeReplay,
+		Type: protocol.TypeRegister,
+		Mode: protocol.ModeReplay, ID: id,
 		Path:  cfg.Path,
 		Token: cfg.Token,
 		Last:  cfg.Last,
 	}); err != nil {
 		return 0, err
 	}
+	items, err := collectReplay(id, cfg.Last, func() (protocol.Message, error) { return readMsg(ioCtx, conn) })
+	if err != nil {
+		return 0, err
+	}
+	return deliverItems(ctx, cfg.Port, cfg.MaxBody, cfg.Out, items, true)
+}
+
+// Collect the complete snapshot before delivering any requests. A failed
+// transfer can then be retried without duplicating a partial delivery.
+func collectReplay(id string, last int, next func() (protocol.Message, error)) ([]protocol.Item, error) {
+	var items []protocol.Item
 	for {
-		msg, err := readMsg(ioCtx, conn)
+		msg, err := next()
 		if err != nil {
-			return 0, err
+			return nil, err
 		}
-		switch msg.Type {
-		case protocol.TypeError:
-			return 0, errors.New(msg.Error)
-		case protocol.TypeReplayBatch:
-			return deliverItems(ioCtx, cfg.Port, cfg.MaxBody, cfg.Out, msg.Items, true)
+		if msg.Type == protocol.TypeError {
+			return nil, errors.New(msg.Error)
+		}
+		if msg.Type != protocol.TypeReplayBatch || (msg.ID != "" && msg.ID != id) || (msg.More && len(msg.Items) == 0) || len(items)+len(msg.Items) > last {
+			return nil, errors.New("invalid replay batch")
+		}
+		items = append(items, msg.Items...)
+		if !msg.More {
+			return items, nil
 		}
 	}
 }

@@ -1,0 +1,98 @@
+[
+  {
+    "feature": "Authenticate tunnels and isolate callback paths",
+    "phase": "Core",
+    "status": "✅ Done",
+    "evidence": [
+      "internal/relay/auth.go:11",
+      "internal/relay/server.go:46",
+      "internal/relay/server_test.go:25"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Security"
+  },
+  {
+    "feature": "Bound history and snapshot requests in order",
+    "phase": "Core",
+    "status": "✅ Done",
+    "evidence": [
+      "internal/buffer/ring.go:13",
+      "internal/buffer/ring_test.go:11"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Replay"
+  },
+  {
+    "feature": "Forward callbacks with path and headers intact",
+    "phase": "Workflow",
+    "status": "✅ Done",
+    "evidence": [
+      "internal/tunnel/forward.go:37",
+      "internal/httpheader/headers.go:11",
+      "internal/tunnel/forward_test.go:9"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Connect"
+  },
+  {
+    "feature": "Stream large histories through both replay modes",
+    "phase": "Workflow",
+    "status": "✅ Done",
+    "evidence": [
+      "internal/protocol/protocol.go:18",
+      "internal/relay/ws.go:16",
+      "internal/tunnel/client.go:28",
+      "internal/tunnel/replay.go:15",
+      "internal/relay/server_test.go:972"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Replay"
+  },
+  {
+    "feature": "Protect the control path and display payloads",
+    "phase": "Workflow",
+    "status": "✅ Done",
+    "evidence": [
+      "internal/tunnel/control.go:20",
+      "internal/tunnel/log.go:17",
+      "internal/tunnel/log_test.go:11"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Replay"
+  },
+  {
+    "feature": "Verify CLI installation and the relay container",
+    "phase": "Release",
+    "status": "✅ Done",
+    "evidence": [
+      "scripts/smoke.py:27",
+      "Dockerfile:1",
+      ".github/workflows/ci.yml:1",
+      "TESTING.md:21"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Deploy the relay"
+  },
+  {
+    "feature": "Check the connection guide on narrow screens",
+    "phase": "Release",
+    "status": "✅ Done",
+    "evidence": [
+      "web/index.html:99",
+      "web/styles.css:3"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Quickstart"
+  },
+  {
+    "feature": "Restore the public site",
+    "phase": "Release",
+    "status": "🛑 Broken",
+    "evidence": [
+      "README.md:5",
+      "curl -sS -D - -o /dev/null https://plumb.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED"
+    ],
+    "missing": "The public URL returned DEPLOYMENT_DISABLED. Restore hosting and deploy the reviewed revision, then repeat the public check.",
+    "source_doc": "README.md"
+  }
+]

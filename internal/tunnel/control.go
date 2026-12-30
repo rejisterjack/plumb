@@ -147,7 +147,10 @@ func (c *Client) handleControl(conn net.Conn) {
 }
 
 func listenSocket(path string) (net.Listener, error) {
-	if _, err := os.Stat(path); err == nil {
+	if info, err := os.Lstat(path); err == nil {
+		if info.Mode()&os.ModeSocket == 0 {
+			return nil, fmt.Errorf("control path is not a socket")
+		}
 		if socketAlive(path) {
 			return nil, fmt.Errorf("plumb connect is already running for this path")
 		}

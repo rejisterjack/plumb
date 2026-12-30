@@ -35,13 +35,10 @@ var localClient = &http.Client{
 
 // SafePath rejects anything that is not a path on the local server.
 func SafePath(raw string) (string, error) {
-	if strings.ContainsRune(raw, 0) || strings.Contains(raw, "\\") || strings.Contains(raw, "://") || strings.HasPrefix(raw, "//") {
+	pathPart, query, hasQuery := strings.Cut(raw, "?")
+	if strings.ContainsRune(raw, 0) || strings.Contains(pathPart, "\\") || strings.Contains(pathPart, "://") || strings.HasPrefix(pathPart, "//") {
 		return "", fmt.Errorf("refusing non-local path")
 	}
-	if raw == "" {
-		raw = "/"
-	}
-	pathPart, query, hasQuery := strings.Cut(raw, "?")
 	if pathPart == "" {
 		pathPart = "/"
 	}
@@ -52,10 +49,13 @@ func SafePath(raw string) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("refusing non-local path")
 	}
-	if strings.Contains(decoded, "..") {
+	if strings.Contains(decoded, "..") || strings.ContainsAny(decoded, "\\\x00") || strings.HasPrefix(decoded, "//") {
 		return "", fmt.Errorf("refusing non-local path")
 	}
 	cleaned := path.Clean(pathPart)
+	if cleaned != "/" && strings.HasSuffix(pathPart, "/") {
+		cleaned += "/"
+	}
 	if !strings.HasPrefix(cleaned, "/") {
 		return "", fmt.Errorf("refusing non-local path")
 	}

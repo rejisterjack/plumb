@@ -968,3 +968,53 @@ func (m *memLog) String() string {
 	defer m.mu.Unlock()
 	return m.b.String()
 }
+
+func TestLargeSnapshotAcrossLiveAndOneShotReplay(t *testing.T) {
+	const n = 3
+	seen := make(chan int, 3*n)
+	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		b, err := io.ReadAll(r.Body)
+		if err != nil || len(b) != 1500000 || r.RequestURI != "/events/?origin=https://example.test" || r.Header.Get("Stripe-Signature") != "fixture" {
+			t.Error("forwarded payload, signature or URI changed")
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		seen <- int(b[0])
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	defer backend.Close()
+	_, ts := newRelay(t, Config{Token: "secret"})
+	port := portOf(t, backend.URL)
+	client := startClient(t, ts.URL, "large", "secret", port, io.Discard)
+	waitUntil(t, client.Connected)
+	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
+	defer cancel()
+	for i := range n {
+		req, _ := http.NewRequestWithContext(ctx, http.MethodPost, ts.URL+"/h/large/events/?origin=https://example.test", bytes.NewReader(bytes.Repeat([]byte{byte(i)}, 1500000)))
+		req.Header.Set("Stripe-Signature", "fixture")
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != http.StatusNoContent {
+			t.Fatal(resp.StatusCode)
+		}
+	}
+	if got, err := client.DeliverLast(ctx, n); err != nil || got != n {
+		t.Fatalf("live replay %d %v", got, err)
+	}
+	if got, err := tunnel.PullAndDeliver(ctx, tunnel.PullConfig{RelayURL: ts.URL, Path: "large", Token: "secret", Port: port, Last: n, Out: io.Discard}); err != nil || got != n {
+		t.Fatalf("pull %d %v", got, err)
+	}
+	for i := range 3 * n {
+		select {
+		case j := <-seen:
+			if j != i%n {
+				t.Fatalf("delivery %d was item %d", i, j)
+			}
+		case <-ctx.Done():
+			t.Fatal(ctx.Err())
+		}
+	}
+}

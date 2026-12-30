@@ -55,6 +55,8 @@ type session struct {
 	writeMu    sync.Mutex
 	mu         sync.Mutex
 	replayWait chan protocol.Message
+	replayID   string
+	replayDone <-chan struct{}
 }
 
 // Run connects until ctx is cancelled, reconnecting silently after the first
@@ -360,45 +362,51 @@ func (s *session) write(msg protocol.Message) error {
 
 func (s *session) deliverReplay(msg protocol.Message) {
 	s.mu.Lock()
-	ch := s.replayWait
+	ch, done, id := s.replayWait, s.replayDone, s.replayID
 	s.mu.Unlock()
-	if ch == nil {
+	if ch == nil || (msg.ID != "" && msg.ID != id) {
 		return
 	}
 	select {
 	case ch <- msg:
-	default:
+	case <-done:
+	case <-s.ctx.Done():
 	}
 }
 
 func (s *session) fetchReplay(ctx context.Context, last int) ([]protocol.Item, error) {
+	id, err := randomSlug()
+	if err != nil {
+		return nil, err
+	}
 	ch := make(chan protocol.Message, 1)
+	done := make(chan struct{})
 	s.mu.Lock()
 	if s.replayWait != nil {
 		s.mu.Unlock()
 		return nil, errors.New("replay already in progress")
 	}
-	s.replayWait = ch
+	s.replayWait, s.replayID, s.replayDone = ch, id, done
 	s.mu.Unlock()
 	defer func() {
+		close(done)
 		s.mu.Lock()
 		s.replayWait = nil
 		s.mu.Unlock()
 	}()
-	if err := s.write(protocol.Message{Type: protocol.TypeReplay, Last: last}); err != nil {
+	if err := s.write(protocol.Message{Type: protocol.TypeReplay, Last: last, ID: id}); err != nil {
 		return nil, err
 	}
-	select {
-	case msg := <-ch:
-		if msg.Type == protocol.TypeError {
-			return nil, errors.New(msg.Error)
+	return collectReplay(id, last, func() (protocol.Message, error) {
+		select {
+		case msg := <-ch:
+			return msg, nil
+		case <-ctx.Done():
+			return protocol.Message{}, ctx.Err()
+		case <-s.ctx.Done():
+			return protocol.Message{}, errors.New("tunnel closed")
 		}
-		return msg.Items, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	case <-s.ctx.Done():
-		return nil, errors.New("tunnel closed")
-	}
+	})
 }
 
 // DeliverLast asks the relay for the newest n buffered webhooks and posts

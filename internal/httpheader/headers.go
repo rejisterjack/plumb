@@ -16,6 +16,7 @@ func CloneForward(h http.Header) http.Header {
 		"Proxy-Authorization": {},
 		"Proxy-Connection":    {},
 		"Te":                  {},
+		"Trailer":             {},
 		"Trailers":            {},
 		"Transfer-Encoding":   {},
 		"Upgrade":             {},
@@ -23,7 +24,7 @@ func CloneForward(h http.Header) http.Header {
 		"Content-Length":      {},
 	}
 	if h != nil {
-		if c := h.Get("Connection"); c != "" {
+		for _, c := range h.Values("Connection") {
 			for part := range strings.SplitSeq(c, ",") {
 				name := http.CanonicalHeaderKey(strings.TrimSpace(part))
 				if name != "" {

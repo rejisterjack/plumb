@@ -67,7 +67,7 @@ func (s *Server) tunnel(w http.ResponseWriter, r *http.Request) {
 		mode = protocol.ModeTunnel
 	}
 	if mode == protocol.ModeReplay {
-		_ = s.writeReplay(ctx, conn, nil, msg.Path, msg.Last)
+		_ = s.writeReplay(ctx, conn, nil, msg.Path, msg.Last, msg.ID)
 		_ = conn.Close(websocket.StatusNormalClosure, "")
 		return
 	}
@@ -270,7 +270,7 @@ func (s *Server) readLoop(ps *pathState) {
 			_ = ps.write(protocol.Message{Type: protocol.TypePong})
 		case protocol.TypePong:
 		case protocol.TypeReplay:
-			_ = s.writeReplay(ctx, conn, &ps.writeMu, ps.name, msg.Last)
+			_ = s.writeReplay(ctx, conn, &ps.writeMu, ps.name, msg.Last, msg.ID)
 		default:
 		}
 	}
@@ -394,17 +394,26 @@ func (ps *pathState) deliver(msg protocol.Message) {
 	}
 }
 
-func (s *Server) writeReplay(ctx context.Context, conn *websocket.Conn, mu *sync.Mutex, path string, last int) error {
+func (s *Server) writeReplay(ctx context.Context, conn *websocket.Conn, mu *sync.Mutex, path string, last int, requestID string) error {
 	if last <= 0 {
 		last = 5
 	}
 	var items []protocol.Item
 	if ps := s.pathState(path); ps != nil {
-		for _, e := range ps.buf.Last(last) {
+		entries := ps.buf.Last(last)
+		// A replay ID opts in to correlated frames. Legacy clients still
+		// receive the original single batch.
+		for i, e := range entries {
 			items = append(items, itemFrom(e))
+			if requestID != "" && i+1 < len(entries) {
+				if err := writeMsg(ctx, conn, mu, protocol.Message{Type: protocol.TypeReplayBatch, ID: requestID, More: true, Items: items}); err != nil {
+					return err
+				}
+				items = items[:0]
+			}
 		}
 	}
-	return writeMsg(ctx, conn, mu, protocol.Message{Type: protocol.TypeReplayBatch, Items: items})
+	return writeMsg(ctx, conn, mu, protocol.Message{Type: protocol.TypeReplayBatch, ID: requestID, Items: items})
 }
 
 func itemFrom(e buffer.Entry) protocol.Item {

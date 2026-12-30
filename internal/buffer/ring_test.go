@@ -83,3 +83,17 @@ func ids(entries []Entry) []string {
 	}
 	return out
 }
+
+func TestWrappedSnapshotIsIndependent(t *testing.T) {
+	r := New(3)
+	for i := range 8 {
+		r.Add(Entry{ID: strconv.Itoa(i), Headers: http.Header{"X-Key": {"keep"}}, Body: []byte{byte(i)}})
+	}
+	a := r.Last(2)
+	a[0].Body[0] = 99
+	a[0].Headers.Set("X-Key", "changed")
+	b := r.Last(10)
+	if b[0].ID != "5" || b[1].Body[0] != 6 || b[2].ID != "7" || b[1].Headers.Get("X-Key") != "keep" {
+		t.Fatal(b)
+	}
+}

@@ -1,3 +1,5 @@
+> Historical snapshot. See the [2026-12-30 verification](docs/status/RELEASE_VERIFICATION.md) for the current release decision.
+
 # Ship Readiness Report — Plumb
 
 Plumb is a self-hosted webhook relay for local development. One relay deploy keeps a stable public URL, and the CLI forwards Stripe, GitHub, and Twilio payloads to a localhost port.
